@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For Vijju ❤️</title>
+
+<style>
+:root{
+  --bg:#0b1020;
+  --pink:#ff7ab6;
+  --violet:#8f9bff;
+  --soft:#ffffffcc;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body{
+  background:radial-gradient(circle at top,var(--violet),var(--bg));
+  color:white;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+#particles{
+  position:fixed;
+  inset:0;
+  z-index:0;
+}
+.container{
+  position:relative;
+  z-index:2;
+  max-width:900px;
+  margin:auto;
+  padding:60px 20px;
+  text-align:center;
+}
+h1{
+  font-size:3rem;
+  margin-bottom:10px;
+  background:linear-gradient(90deg,var(--pink),var(--violet));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:heartbeat 2s infinite;
+}
+@keyframes heartbeat{
+  0%,100%{transform:scale(1);}
+  25%{transform:scale(1.05);}
+  40%{transform:scale(1);}
+  60%{transform:scale(1.08);}
+}
+.subtitle{
+  opacity:.9;
+  margin-bottom:40px;
+}
+.card{
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(14px);
+  border-radius:20px;
+  padding:30px;
+  margin-bottom:30px;
+  box-shadow:0 20px 60px rgba(0,0,0,.4);
+  transform:translateY(40px);
+  opacity:0;
+  transition:.8s;
+}
+.card.show{
+  transform:none;
+  opacity:1;
+}
+button{
+  background:linear-gradient(135deg,var(--pink),var(--violet));
+  border:none;
+  padding:14px 26px;
+  border-radius:30px;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  box-shadow:0 10px 30px rgba(255,122,182,.5);
+}
+.timeline{
+  text-align:left;
+}
+.timeline div{
+  margin:15px 0;
+  padding-left:20px;
+  border-left:3px solid var(--pink);
+  opacity:0;
+  transform:translateX(-20px);
+  transition:.6s;
+}
+.timeline div.show{
+  opacity:1;
+  transform:none;
+}
+footer{
+  margin-top:50px;
+  opacity:.6;
+  font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<div class="container">
+  <h1>Happy Birthday Vijju ❤️</h1>
+  <div class="subtitle">This page reacts… just like my heart does for you.</div>
+
+  <div class="card">
+    <h2>💌 A Living Memory</h2>
+    <p>
+      This isn’t a normal webpage.<br/>
+      It feels you. It moves with you.  
+      Every second you stay, it reveals more love.
+    </p>
+  </div>
+
+  <div class="card timeline" id="timeline">
+    <h2>🕰️ Our Moments</h2>
+    <div>✨ The first time you smiled… my world paused.</div>
+    <div>💖 Every small talk became a big feeling.</div>
+    <div>🌙 Even silence with you felt loud with love.</div>
+    <div>♾️ This page ends, but my care doesn’t.</div>
+  </div>
+
+  <div class="card">
+    <h2>🎵 Feel the vibe</h2>
+    <button onclick="toggleMusic()">Play / Pause Heartbeat</button>
+  </div>
+
+  <footer>
+    Made with emotions, not templates.<br/>
+    — Gowtham
+  </footer>
+</div>
+
+<script>
+/* PARTICLES */
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+let w,h,particles=[];
+function resize(){
+  w=canvas.width=window.innerWidth;
+  h=canvas.height=window.innerHeight;
+}
+window.addEventListener("resize",resize);
+resize();
+for(let i=0;i<120;i++){
+  particles.push({
+    x:Math.random()*w,
+    y:Math.random()*h,
+    r:Math.random()*2+1,
+    vx:(Math.random()-.5)*0.6,
+    vy:(Math.random()-.5)*0.6
+  });
+}
+function animate(){
+  ctx.clearRect(0,0,w,h);
+  particles.forEach(p=>{
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x<0||p.x>w) p.vx*=-1;
+    if(p.y<0||p.y>h) p.vy*=-1;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle="rgba(255,122,182,.8)";
+    ctx.fill();
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+
+/* REVEAL ON TIME */
+const cards=document.querySelectorAll(".card");
+const timeline=document.querySelectorAll(".timeline div");
+let index=0;
+setInterval(()=>{
+  if(index<cards.length){
+    cards[index].classList.add("show");
+  }
+  if(index<timeline.length){
+    timeline[index].classList.add("show");
+  }
+  index++;
+},1200);
+
+/* MUSIC */
+let audio=new Audio("data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQAAAAA=");
+audio.loop=true;
+function toggleMusic(){
+  audio.paused?audio.play():audio.pause();
+}
+
+/* EMOTION REACTION */
+let last=Date.now();
+document.addEventListener("mousemove",()=>{
+  const now=Date.now();
+  if(now-last<50){
+    document.body.style.background=
+      "radial-gradient(circle at top,#ff7ab6,#0b1020)";
+  }else{
+    document.body.style.background=
+      "radial-gradient(circle at top,#8f9bff,#0b1020)";
+  }
+  last=now;
+});
+</script>
+
+</body>
+</html>
